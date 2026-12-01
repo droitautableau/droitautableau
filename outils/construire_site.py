@@ -30,6 +30,7 @@ ICONES = {
 MATIERES = {
     "constit": ("Droit constitutionnel", "#F28C6B"),
     "civil": ("Droit civil", "#8FC7E8"),
+    "histoire": ("Histoire des institutions", "#D9B45A"),
 }
 
 # publie = date et heure de mise en ligne (heure de Paris) : sert à afficher « il y a 3 heures » ou « hier »
@@ -264,6 +265,34 @@ COURS = [
             ("5:47", "La nationalité"), ("6:02", "Droit du sang et double droit du sol"),
             ("6:18", "Piège : le simple droit du sol n'existe pas"), ("6:53", "Récap"),
             ("7:31", "Conseil pour le partiel"),
+        ],
+    },
+    {
+        "id": "trois-heritages",
+        "matiere": "histoire", "niveau": "L1",
+        "titre": "Rome, l'Église et les Germains : les trois héritages du royaume franc",
+        "image": "img/trois-heritages.jpg", "duree": "8:42", "date": "1er décembre 2026", "publie": "2026-12-01T18:30:00+01:00",
+        "url": "https://youtu.be/AlrvmgilFRQ",
+        "resume": "D'où vient le royaume de France ? De la fusion de trois héritages : Rome, l'Église et les peuples germaniques. De la Gaule romaine à la mort de Clovis en 511, avec les dates à connaître et les deux pièges classiques du partiel.",
+        "notions": [
+            "L'héritage romain : la res publica, la potestas et l'auctoritas, l'empereur source de la loi, l'édit de Caracalla (212)",
+            "Le Bas-Empire : les réformes de Dioclétien, la cité (civitas), les colons, le code théodosien (438)",
+            "L'héritage chrétien : l'édit de Milan (313), l'édit de Thessalonique (380), les évêques chefs des cités",
+            "La lettre du pape Gélase (494) et la doctrine des deux pouvoirs",
+            "Piège : auctoritas de l'Église et potestas du roi",
+            "Les peuples germaniques : le foedus et les fédérés, le passage du Rhin (406), 476",
+            "Piège : l'Empire continue en Orient jusqu'en 1453",
+            "Le roi germain : chef de guerre, fidélité, ban, royaume patrimoine",
+            "La personnalité des lois : code d'Euric, bréviaire d'Alaric, loi Gombette, loi salique, wergeld",
+            "Clovis : Soissons (486), le baptême, Vouillé (507), le consulat (508), le concile d'Orléans (511)",
+        ],
+        "exemples": "",
+        "chapitres": [
+            ("0:00", "Introduction : trois héritages"), ("0:31", "L'héritage romain : res publica, potestas et auctoritas"),
+            ("1:19", "Le Bas-Empire et la cité"), ("2:24", "L'héritage chrétien"),
+            ("3:17", "La lettre de Gélase et les deux pouvoirs"), ("4:01", "L'héritage germanique : fédérés et 476"),
+            ("4:50", "Le roi germain et la personnalité des lois"), ("6:07", "Clovis réunit les trois héritages"),
+            ("7:23", "On récapitule"), ("8:00", "Conseil pour le partiel"),
         ],
     },
 ]
