@@ -253,3 +253,12 @@ button.copy { font: 500 14px var(--title); color: var(--fg); background: var(--a
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .annonce { color: #A8392A; } }
 :root[data-theme="dark"] .annonce { color: #A8392A; }
 .annonce-cours .annonce-tag { vertical-align: 2px; margin-right: 8px; }
+
+/* Fiches gratuites : formulaire mail */
+.mail-form { display: grid; gap: 10px; max-width: 560px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.mail-form label { font: 600 15px var(--title); }
+.mail-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mail-row input { flex: 1 1 220px; min-width: 0; font: 16px var(--text); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+.mail-row button { flex: 0 0 auto; font: 600 15px var(--title); padding: 12px 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+.mail-form .note { margin: 0; font-size: 14px; color: var(--muted); }
+.fiches-liste { display: grid; gap: 10px; padding-left: 20px; }

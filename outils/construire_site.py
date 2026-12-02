@@ -16,6 +16,17 @@ MAIL = "contact@droitautableau.fr"
 # Jeton Cloudflare Web Analytics (tableau de bord Cloudflare > Web Analytics). Vide = pas de statistiques.
 CLOUDFLARE_TOKEN = "dcc2d9e8d9ec4beea6d0b43680309280"
 
+# Liste mail (Kit, plan gratuit) : numéro du formulaire Kit (Grow > Landing Pages & Forms > le formulaire,
+# le nombre dans l'adresse). Vide = pas de page « Fiches gratuites » ni de formulaire sur le site.
+KIT_FORM_ID = ""
+# Page cachée où l'email de bienvenue de Kit renvoie : toutes les fiches « l'essentiel » à télécharger.
+# Nom difficile à deviner, page non référencée (noindex, absente du plan du site).
+PAGE_FICHES_RECUES = "fiches-essentiel-a7k3.html"
+# Fiches gratuites « l'essentiel » (une par vidéo). pdf = chemin dans le dépôt (dossier fiches/).
+FICHES = [
+    # {"titre": "La souveraineté nationale et populaire", "matiere": "constit", "pdf": "fiches/souverainete.pdf"},
+]
+
 ICONES = {
     "youtube": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
     "tiktok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
@@ -737,11 +748,13 @@ ACTUS = [
 PAGES_NAV = [("./", "Accueil"), ("cours.html", "Les cours"), ("methodologie.html", "Méthodologie"), ("actu.html", "L'actu"), ("contact.html", "Contact")]
 
 
-def page(fichier, titre, description, contenu, nav_actif=None):
+def page(fichier, titre, description, contenu, nav_actif=None, cachee=False):
+    pages_nav = PAGES_NAV[:-1] + [("fiches.html", "Fiches gratuites")] + PAGES_NAV[-1:] if KIT_FORM_ID else PAGES_NAV
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if label == nav_actif else ""}>{label}</a>'
-        for href, label in PAGES_NAV
+        for href, label in pages_nav
     )
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if cachee else ""
     canon = DOMAINE + "/" + ("" if fichier == "index.html" else fichier)
     stats = (
         f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CLOUDFLARE_TOKEN}"}}\'></script>'
@@ -755,7 +768,7 @@ def page(fichier, titre, description, contenu, nav_actif=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(titre_complet)}</title>
 <meta name="description" content="{escape(description)}">
-<link rel="canonical" href="{canon}">
+{robots}<link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#1F3B33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Droit au Tableau">
@@ -1171,16 +1184,63 @@ def mentions():
     page("mentions-legales.html", "Mentions légales", "Mentions légales du site droitautableau.fr.", contenu)
 
 
+def formulaire_mail():
+    """Formulaire Kit en HTML simple (aucun script, aucun cookie sur le site)."""
+    return f"""<form class="mail-form" action="https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions" method="post">
+  <label for="email">Ton adresse mail</label>
+  <div class="mail-row">
+    <input id="email" name="email_address" type="email" required autocomplete="email" placeholder="prenom@exemple.fr">
+    <button type="submit">Recevoir les fiches</button>
+  </div>
+  <p class="note">Tu reçois un mail pour confirmer ton adresse, puis le lien vers les fiches. Ensuite, un mail quand une nouvelle fiche sort, rien d'autre. Désinscription en un clic en bas de chaque mail. <a href="confidentialite.html#liste-mail">Ce que je fais de ton adresse</a>.</p>
+</form>"""
+
+
+def fiches():
+    if not KIT_FORM_ID:
+        for f in ("fiches.html", PAGE_FICHES_RECUES):
+            (SORTIE / f).unlink(missing_ok=True)
+        return
+    contenu = f"""<section class="section">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <h1>Fiches gratuites</h1>
+      <p class="lead">L'essentiel de chaque vidéo sur une page, à garder pour tes révisions.</p>
+    </div>
+    {formulaire_mail()}
+  </div>
+</section>"""
+    page("fiches.html", "Fiches gratuites", "Reçois gratuitement la fiche « l'essentiel » de chaque cours de droit de L1 : une page par vidéo, pour réviser.", contenu, "Fiches gratuites")
+    lignes = "".join(
+        f'<li><a href="{f["pdf"]}" download>{escape(f["titre"])}</a> <span class="meta">{MATIERES[f["matiere"]][0]}</span></li>'
+        for f in FICHES) or "<li>La première fiche arrive très bientôt, tu recevras un mail.</li>"
+    contenu = f"""<section class="section">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <h1>Tes fiches « l'essentiel »</h1>
+      <p class="lead">Garde cette page dans tes favoris : chaque nouvelle fiche s'ajoute ici.</p>
+    </div>
+    <ul class="fiches-liste">{lignes}</ul>
+  </div>
+</section>"""
+    page(PAGE_FICHES_RECUES, "Tes fiches", "Les fiches « l'essentiel » de Droit au Tableau.", contenu, cachee=True)
+
+
 def confidentialite():
     stats = ("Le site utilise Cloudflare Web Analytics pour compter les visites. Cet outil ne dépose aucun cookie, ne suit pas les visiteurs d'un site à l'autre et ne conserve pas ton adresse IP : il donne seulement des chiffres globaux (nombre de visites, pages vues, pays, type d'appareil)."
              if CLOUDFLARE_TOKEN else
              "Le site ne mesure pas l'audience et n'utilise aucun outil de statistiques.")
+    liste_mail = ("""      <h2 id="liste-mail">Liste mail (fiches gratuites)</h2>
+      <p>Si tu demandes les fiches gratuites, ton adresse mail est enregistrée chez Kit (ConvertKit), le service qui envoie les mails. Elle sert uniquement à t'envoyer les fiches et à te prévenir quand une nouvelle fiche ou une nouvelle vidéo sort. Elle n'est ni revendue ni donnée à qui que ce soit.</p>
+      <p>Base légale : ton consentement, donné en remplissant le formulaire puis en confirmant ton adresse. Tu peux le retirer à tout moment avec le lien de désinscription en bas de chaque mail, ou en m'écrivant. Ton adresse est alors supprimée de la liste.</p>
+      <p>Kit est une entreprise américaine adhérente au Data Privacy Framework UE-États-Unis, qui encadre le transfert de tes données. Voir la <a href="https://kit.com/privacy" rel="noopener">politique de confidentialité de Kit</a>.</p>
+""" if KIT_FORM_ID else "")
     contenu = f"""<section class="section">
   <div class="wrap">
     <div class="prose">
       <span class="eyebrow">Informations légales</span>
       <h1>Politique de confidentialité</h1>
-      <p>En résumé : ce site ne dépose aucun cookie, n'a pas de compte utilisateur et ne te demande aucune donnée. Il n'y a donc pas de bandeau cookies.</p>
+      <p>{"En résumé : ce site ne dépose aucun cookie et n'a pas de compte utilisateur. La seule donnée qu'il peut te demander, c'est ton adresse mail si tu veux les fiches gratuites. Il n'y a pas de bandeau cookies." if KIT_FORM_ID else "En résumé : ce site ne dépose aucun cookie, n'a pas de compte utilisateur et ne te demande aucune donnée. Il n'y a donc pas de bandeau cookies."}</p>
       <h2>Cookies</h2>
       <p>Aucun cookie n'est déposé. Les vidéos ne sont pas intégrées dans les pages : un clic sur une vidéo t'emmène sur YouTube ou TikTok, qui appliquent alors leurs propres règles.</p>
       <h2>Statistiques de visite</h2>
@@ -1189,13 +1249,13 @@ def confidentialite():
       <p>Comme tout hébergeur, GitHub (GitHub Pages) enregistre des données techniques au moment de la visite (adresse IP, type de navigateur, page demandée) pour faire fonctionner et sécuriser le service. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>
       <h2>Si tu m'écris</h2>
       <p>Quand tu écris à {MAIL}, ton adresse et ton message servent uniquement à te répondre. Ils ne sont ni revendus ni utilisés pour de la publicité, et sont supprimés quand ils ne sont plus utiles.</p>
-      <h2>Tes droits</h2>
+{liste_mail}      <h2>Tes droits</h2>
       <p>Selon le RGPD, tu peux demander l'accès, la rectification ou la suppression de tes données à {MAIL}. Tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
       <p class="note">Dernière mise à jour : 23 octobre 2026.</p>
     </div>
   </div>
 </section>"""
-    page("confidentialite.html", "Confidentialité", "Politique de confidentialité de droitautableau.fr : aucun cookie, aucune donnée collectée.", contenu)
+    page("confidentialite.html", "Confidentialité", "Politique de confidentialité de droitautableau.fr : aucun cookie" + (", adresse mail seulement si tu demandes les fiches." if KIT_FORM_ID else ", aucune donnée collectée."), contenu)
 
 
 def introuvable():
@@ -1215,7 +1275,7 @@ def introuvable():
 def annexes():
     (SORTIE / "CNAME").write_text("droitautableau.fr\n", encoding="utf-8")
     (SORTIE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAINE}/sitemap.xml\n", encoding="utf-8")
-    urls = ["", "cours.html", "methodologie.html", "actu.html"] + [f"actu-{s['id']}.html" for s in ACTUS] + ["contact.html", "mentions-legales.html", "confidentialite.html"]
+    urls = ["", "cours.html", "methodologie.html", "actu.html"] + [f"actu-{s['id']}.html" for s in ACTUS] + (["fiches.html"] if KIT_FORM_ID else []) + ["contact.html", "mentions-legales.html", "confidentialite.html"]
     plan = "".join(f"  <url><loc>{DOMAINE}/{u}</loc></url>\n" for u in urls)
     (SORTIE / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{plan}</urlset>\n',
@@ -1224,5 +1284,5 @@ def annexes():
 
 if __name__ == "__main__":
     SORTIE.mkdir(exist_ok=True)
-    accueil(); cours(); methodologie(); actu(); contact(); mentions(); confidentialite(); introuvable(); annexes()
+    accueil(); cours(); methodologie(); actu(); contact(); mentions(); confidentialite(); fiches(); introuvable(); annexes()
     print("Site construit dans", SORTIE)
