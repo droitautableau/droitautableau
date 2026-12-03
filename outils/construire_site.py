@@ -18,7 +18,7 @@ CLOUDFLARE_TOKEN = "dcc2d9e8d9ec4beea6d0b43680309280"
 
 # Liste mail (Kit, plan gratuit) : numéro du formulaire Kit (Grow > Landing Pages & Forms > le formulaire,
 # le nombre dans l'adresse). Vide = pas de page « Fiches gratuites » ni de formulaire sur le site.
-KIT_FORM_ID = ""
+KIT_FORM_ID = "10277951"
 # Page cachée où l'email de bienvenue de Kit renvoie : toutes les fiches « l'essentiel » à télécharger.
 # Nom difficile à deviner, page non référencée (noindex, absente du plan du site).
 PAGE_FICHES_RECUES = "fiches-essentiel-a7k3.html"
