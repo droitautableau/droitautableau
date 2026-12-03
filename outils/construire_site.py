@@ -42,6 +42,7 @@ MATIERES = {
     "constit": ("Droit constitutionnel", "#F28C6B"),
     "civil": ("Droit civil", "#8FC7E8"),
     "histoire": ("Histoire des institutions", "#D9B45A"),
+    "intro": ("Introduction au droit", "#CDE46B"),
 }
 
 # publie = date et heure de mise en ligne (heure de Paris) : sert à afficher « il y a 3 heures » ou « hier »
@@ -304,6 +305,34 @@ COURS = [
             ("3:17", "La lettre de Gélase et les deux pouvoirs"), ("4:01", "L'héritage germanique : fédérés et 476"),
             ("4:50", "Le roi germain et la personnalité des lois"), ("6:07", "Clovis réunit les trois héritages"),
             ("7:23", "On récapitule"), ("8:00", "Conseil pour le partiel"),
+        ],
+    },
+    {
+        "id": "qu-est-ce-que-le-droit",
+        "matiere": "intro", "niveau": "L1",
+        "titre": "Qu'est-ce que le droit ? La règle de droit et ses caractères",
+        "image": "img/qu-est-ce-que-le-droit.jpg", "duree": "8:20", "date": "2 décembre 2026", "publie": "2026-12-02T13:00:00+01:00",
+        "url": "https://youtu.be/574XEULUYLQ",
+        "resume": "Le premier chapitre d'introduction au droit : ce qui distingue une règle de droit d'une simple règle de conduite, ses trois caractères, le droit face à la morale et à la religion, et les grandes divisions du droit.",
+        "notions": [
+            "Le droit objectif et les droits subjectifs (article 205 du code civil)",
+            "Ubi societas, ibi jus",
+            "Une règle générale et impersonnelle, abstraite et permanente",
+            "Une règle obligatoire : règles impératives (article 6 du code civil) et supplétives",
+            "Piège : une règle supplétive reste une règle de droit",
+            "Une règle sanctionnée par l'État : sanctions civiles, pénales et administratives",
+            "Droit et morale, droit et religion (laïcité, mariage civil), mœurs et équité",
+            "Droit naturel et positivisme : Antigone, la DDHC, Kelsen",
+            "Droit interne et international, droit public et droit privé, branches mixtes",
+        ],
+        "exemples": "",
+        "chapitres": [
+            ("0:00", "Introduction : qu'est-ce que le droit ?"), ("0:24", "Le droit objectif et les droits subjectifs"),
+            ("1:16", "Ubi societas, ibi jus"), ("1:37", "Les caractères de la règle de droit"),
+            ("2:41", "Les règles supplétives (piège)"), ("3:06", "Sanctionnée par l'État"),
+            ("4:02", "Le droit et les autres règles"), ("5:54", "Droit naturel et positivisme"),
+            ("6:30", "Droit interne et droit international"), ("6:54", "Droit public et droit privé"),
+            ("7:52", "Conseil pour le partiel"),
         ],
     },
 ]
