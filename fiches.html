@@ -31,7 +31,8 @@
   <div class="wrap narrow">
     <div class="section-head">
       <h1>Fiches gratuites</h1>
-      <p class="lead">L'essentiel de chaque vidéo sur une page, à garder pour tes révisions.</p>
+      <p class="lead">L'essentiel de chaque vidéo sur une page, à garder pour tes révisions. Tu laisses ton adresse, tu reçois toutes les fiches.</p>
+      <p class="fiche-demandee" id="fiche-demandee" hidden></p>
     </div>
     <form class="mail-form" action="https://app.kit.com/forms/10277951/subscriptions" method="post">
   <label for="email">Ton adresse mail</label>
@@ -41,8 +42,14 @@
   </div>
   <p class="note">Tu reçois un mail pour confirmer ton adresse, puis le lien vers les fiches. Ensuite, un mail quand une nouvelle fiche sort, rien d'autre. Désinscription en un clic en bas de chaque mail. <a href="confidentialite.html#liste-mail">Ce que je fais de ton adresse</a>.</p>
 </form>
+    <div class="fiches-apercu">
+      <img src="fiches/apercu-etat.jpg" alt="Aperçu de la fiche « L'État »" width="700" height="990" loading="lazy">
+      <div><h2>15 fiches déjà disponibles</h2><h2 class="subject-title" style="--dot:#F28C6B">Droit constitutionnel</h2><ul class="fiches-liste"><li id="f-etat">L&#x27;État</li><li id="f-formes-etat">Les formes de l&#x27;État</li><li id="f-souverainete">La souveraineté nationale et populaire</li><li id="f-constitution">La Constitution et la pyramide des normes</li><li id="f-separation-pouvoirs">La séparation des pouvoirs</li><li id="f-ve-republique">Le régime de la Ve République</li><li id="f-president-republique">Le président de la République</li></ul><h2 class="subject-title" style="--dot:#8FC7E8">Droit civil</h2><ul class="fiches-liste"><li id="f-personnalite-juridique">La personnalité juridique</li><li id="f-etat-civil-nom">L&#x27;état civil et le nom de famille</li><li id="f-prenom-sexe-domicile-nationalite">Le prénom, le sexe, le domicile et la nationalité</li><li id="f-droits-personnalite">Les droits de la personnalité</li><li id="f-corps-humain">Le respect du corps humain</li><li id="f-mineur">Le mineur</li></ul><h2 class="subject-title" style="--dot:#D9B45A">Histoire des institutions</h2><ul class="fiches-liste"><li id="f-trois-heritages">Rome, l&#x27;Église et les Germains : les trois héritages</li></ul><h2 class="subject-title" style="--dot:#CDE46B">Introduction au droit</h2><ul class="fiches-liste"><li id="f-qu-est-ce-que-le-droit">Qu&#x27;est-ce que le droit ? La règle de droit</li></ul><p class="note">Une nouvelle fiche à chaque nouvelle vidéo.</p></div>
+    </div>
   </div>
-</section>
+</section><script>(function(){var T={"etat": "L'État", "formes-etat": "Les formes de l'État", "souverainete": "La souveraineté nationale et populaire", "constitution": "La Constitution et la pyramide des normes", "separation-pouvoirs": "La séparation des pouvoirs", "ve-republique": "Le régime de la Ve République", "president-republique": "Le président de la République", "personnalite-juridique": "La personnalité juridique", "etat-civil-nom": "L'état civil et le nom de famille", "prenom-sexe-domicile-nationalite": "Le prénom, le sexe, le domicile et la nationalité", "droits-personnalite": "Les droits de la personnalité", "corps-humain": "Le respect du corps humain", "mineur": "Le mineur", "trois-heritages": "Rome, l'Église et les Germains : les trois héritages", "qu-est-ce-que-le-droit": "Qu'est-ce que le droit ? La règle de droit"};var f=new URLSearchParams(location.search).get('f');
+if(f&&T[f]){var e=document.getElementById('fiche-demandee');e.textContent='Ta fiche : '+T[f]+', et toutes les autres avec.';e.hidden=false;
+var li=document.getElementById('f-'+f);if(li)li.className='demandee';try{localStorage.setItem('fiche',f)}catch(x){}}})();</script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

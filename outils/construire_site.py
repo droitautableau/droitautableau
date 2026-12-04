@@ -23,9 +23,25 @@ KIT_FORM_ID = "10277951"
 # Nom difficile à deviner, page non référencée (noindex, absente du plan du site).
 PAGE_FICHES_RECUES = "fiches-essentiel-a7k3.html"
 # Fiches gratuites « l'essentiel » (une par vidéo). pdf = chemin dans le dépôt (dossier fiches/).
+# id = même id que le cours (lien fiches.html?f=<id> sous chaque vidéo). Les PDF sont faits dans le projet (fiches-essentiel/).
 FICHES = [
-    # {"titre": "La souveraineté nationale et populaire", "matiere": "constit", "pdf": "fiches/souverainete.pdf"},
+    {"id": "etat", "titre": "L'État", "matiere": "constit", "pdf": "fiches/etat.pdf"},
+    {"id": "formes-etat", "titre": "Les formes de l'État", "matiere": "constit", "pdf": "fiches/formes-etat.pdf"},
+    {"id": "souverainete", "titre": "La souveraineté nationale et populaire", "matiere": "constit", "pdf": "fiches/souverainete.pdf"},
+    {"id": "constitution", "titre": "La Constitution et la pyramide des normes", "matiere": "constit", "pdf": "fiches/constitution.pdf"},
+    {"id": "separation-pouvoirs", "titre": "La séparation des pouvoirs", "matiere": "constit", "pdf": "fiches/separation-pouvoirs.pdf"},
+    {"id": "ve-republique", "titre": "Le régime de la Ve République", "matiere": "constit", "pdf": "fiches/ve-republique.pdf"},
+    {"id": "president-republique", "titre": "Le président de la République", "matiere": "constit", "pdf": "fiches/president.pdf"},
+    {"id": "personnalite-juridique", "titre": "La personnalité juridique", "matiere": "civil", "pdf": "fiches/personnalite-juridique.pdf"},
+    {"id": "etat-civil-nom", "titre": "L'état civil et le nom de famille", "matiere": "civil", "pdf": "fiches/etat-civil-nom.pdf"},
+    {"id": "prenom-sexe-domicile-nationalite", "titre": "Le prénom, le sexe, le domicile et la nationalité", "matiere": "civil", "pdf": "fiches/prenom-sexe-domicile-nationalite.pdf"},
+    {"id": "droits-personnalite", "titre": "Les droits de la personnalité", "matiere": "civil", "pdf": "fiches/droits-personnalite.pdf"},
+    {"id": "corps-humain", "titre": "Le respect du corps humain", "matiere": "civil", "pdf": "fiches/corps-humain.pdf"},
+    {"id": "mineur", "titre": "Le mineur", "matiere": "civil", "pdf": "fiches/mineur.pdf"},
+    {"id": "trois-heritages", "titre": "Rome, l'Église et les Germains : les trois héritages", "matiere": "histoire", "pdf": "fiches/trois-heritages.pdf"},
+    {"id": "qu-est-ce-que-le-droit", "titre": "Qu'est-ce que le droit ? La règle de droit", "matiere": "intro", "pdf": "fiches/qu-est-ce-que-le-droit.pdf"},
 ]
+FICHES_PAR_ID = {f["id"]: f for f in FICHES}
 
 ICONES = {
     "youtube": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
@@ -1173,7 +1189,7 @@ def cours():
     <p>{escape(c['resume'])}</p>
     <details class="chapters"><summary>Ce qu'il faut retenir</summary><ul>{notions}</ul></details>
     <details class="chapters"><summary>Les chapitres</summary><ol>{chap}</ol></details>
-    <p><a href="{c['url']}" target="_blank" rel="noopener">Regarder le cours sur YouTube</a></p>
+    <p><a href="{c['url']}" target="_blank" rel="noopener">Regarder le cours sur YouTube</a>{f' · <a href="fiches.html?f={c["id"]}">La fiche gratuite</a>' if KIT_FORM_ID and c["id"] in FICHES_PAR_ID else ""}</p>
   </div>
 </article>""")
         blocs.append(f"""<h2 class="subject-title" style="--dot:{couleur}">{nom}</h2>
@@ -1402,28 +1418,48 @@ def fiches():
         for f in ("fiches.html", PAGE_FICHES_RECUES):
             (SORTIE / f).unlink(missing_ok=True)
         return
+    titres_js = ", ".join(f'"{f["id"]}": "{f["titre"].replace(chr(34), "")}"' for f in FICHES)
+    def par_matiere(lien):
+        out = []
+        for cle, (nom, couleur) in MATIERES.items():
+            fs = [f for f in FICHES if f["matiere"] == cle]
+            if not fs:
+                continue
+            lignes = "".join(
+                (f'<li id="f-{f["id"]}"><a href="{f["pdf"]}" download>{escape(f["titre"])}</a></li>' if lien
+                 else f'<li id="f-{f["id"]}">{escape(f["titre"])}</li>') for f in fs)
+            out.append(f'<h2 class="subject-title" style="--dot:{couleur}">{nom}</h2><ul class="fiches-liste">{lignes}</ul>')
+        return "".join(out)
+    # ?f=<id> : affiche le titre de la fiche demandée (lien sous chaque vidéo) et le garde pour la page reçue.
+    script = f"""<script>(function(){{var T={{{titres_js}}};var f=new URLSearchParams(location.search).get('f');
+if(f&&T[f]){{var e=document.getElementById('fiche-demandee');e.textContent='Ta fiche : '+T[f]+', et toutes les autres avec.';e.hidden=false;
+var li=document.getElementById('f-'+f);if(li)li.className='demandee';try{{localStorage.setItem('fiche',f)}}catch(x){{}}}}}})();</script>"""
     contenu = f"""<section class="section">
   <div class="wrap narrow">
     <div class="section-head">
       <h1>Fiches gratuites</h1>
-      <p class="lead">L'essentiel de chaque vidéo sur une page, à garder pour tes révisions.</p>
+      <p class="lead">L'essentiel de chaque vidéo sur une page, à garder pour tes révisions. Tu laisses ton adresse, tu reçois toutes les fiches.</p>
+      <p class="fiche-demandee" id="fiche-demandee" hidden></p>
     </div>
     {formulaire_mail()}
+    <div class="fiches-apercu">
+      <img src="fiches/apercu-etat.jpg" alt="Aperçu de la fiche « L'État »" width="700" height="990" loading="lazy">
+      <div><h2>{len(FICHES)} fiches déjà disponibles</h2>{par_matiere(False)}<p class="note">Une nouvelle fiche à chaque nouvelle vidéo.</p></div>
+    </div>
   </div>
-</section>"""
+</section>{script}"""
     page("fiches.html", "Fiches gratuites", "Reçois gratuitement la fiche « l'essentiel » de chaque cours de droit de L1 : une page par vidéo, pour réviser.", contenu, "Fiches gratuites")
-    lignes = "".join(
-        f'<li><a href="{f["pdf"]}" download>{escape(f["titre"])}</a> <span class="meta">{MATIERES[f["matiere"]][0]}</span></li>'
-        for f in FICHES) or "<li>La première fiche arrive très bientôt, tu recevras un mail.</li>"
+    script = """<script>(function(){try{var f=localStorage.getItem('fiche');var li=f&&document.getElementById('f-'+f);
+if(li){li.className='demandee';li.parentNode.insertBefore(li,li.parentNode.firstChild);li.scrollIntoView({block:'center'})}}catch(x){}})();</script>"""
     contenu = f"""<section class="section">
   <div class="wrap narrow">
     <div class="section-head">
       <h1>Tes fiches « l'essentiel »</h1>
       <p class="lead">Garde cette page dans tes favoris : chaque nouvelle fiche s'ajoute ici.</p>
     </div>
-    <ul class="fiches-liste">{lignes}</ul>
+    {par_matiere(True) or "<p>La première fiche arrive très bientôt, tu recevras un mail.</p>"}
   </div>
-</section>"""
+</section>{script}"""
     page(PAGE_FICHES_RECUES, "Tes fiches", "Les fiches « l'essentiel » de Droit au Tableau.", contenu, cachee=True)
 
 
