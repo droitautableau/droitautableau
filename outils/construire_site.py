@@ -40,6 +40,8 @@ FICHES = [
     {"id": "mineur", "titre": "Le mineur", "matiere": "civil", "pdf": "fiches/mineur.pdf"},
     {"id": "trois-heritages", "titre": "Rome, l'Église et les Germains : les trois héritages", "matiere": "histoire", "pdf": "fiches/trois-heritages.pdf"},
     {"id": "qu-est-ce-que-le-droit", "titre": "Qu'est-ce que le droit ? La règle de droit", "matiere": "intro", "pdf": "fiches/qu-est-ce-que-le-droit.pdf"},
+    {"id": "organisation-justice", "titre": "L'organisation de la justice", "matiere": "institutions", "pdf": "fiches/organisation-justice.pdf"},
+    {"id": "pouvoir-etat", "titre": "Le pouvoir politique et l'État", "matiere": "sciencepo", "pdf": "fiches/pouvoir-etat.pdf"},
 ]
 FICHES_PAR_ID = {f["id"]: f for f in FICHES}
 
@@ -59,6 +61,8 @@ MATIERES = {
     "civil": ("Droit civil", "#8FC7E8"),
     "histoire": ("Histoire des institutions", "#D9B45A"),
     "intro": ("Introduction au droit", "#CDE46B"),
+    "institutions": ("Institutions juridictionnelles", "#8E9CF5"),
+    "sciencepo": ("Science politique", "#C9CED6"),
 }
 
 # publie = date et heure de mise en ligne (heure de Paris) : sert à afficher « il y a 3 heures » ou « hier »
@@ -1233,7 +1237,8 @@ def cours():
     <p><a href="{c['url']}" target="_blank" rel="noopener">Regarder le cours sur YouTube</a>{f' · <a href="fiches.html?f={c["id"]}">La fiche gratuite</a>' if KIT_FORM_ID and c["id"] in FICHES_PAR_ID else ""}</p>
   </div>
 </article>""")
-        blocs.append(f"""<h2 class="subject-title" style="--dot:{couleur}">{nom}</h2>
+        if fiches:
+            blocs.append(f"""<h2 class="subject-title" style="--dot:{couleur}">{nom}</h2>
 {''.join(fiches)}""")
     contenu = f"""<section class="section">
   <div class="wrap">
