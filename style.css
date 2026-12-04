@@ -263,3 +263,12 @@ button.copy { font: 500 14px var(--title); color: var(--fg); background: var(--a
 .mail-row button { flex: 0 0 auto; font: 600 15px var(--title); padding: 12px 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
 .mail-form .note { margin: 0; font-size: 14px; color: var(--muted); }
 .fiches-liste { display: grid; gap: 10px; padding-left: 20px; }
+.fiche-demandee { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+.fiches-apercu { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+.fiches-apercu img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.fiches-apercu h2 { margin-top: 0; }
+.fiches-apercu .subject-title { font-size: 18px; margin: 18px 0 8px; }
+.fiches-liste li.demandee { font-weight: 700; }
+.fiches-liste li.demandee::marker { content: "★ "; }
+@media (max-width: 640px) { .fiches-apercu { grid-template-columns: 1fr; } .fiches-apercu img { max-width: 240px; } }
+.fiches-apercu .fiches-liste { gap: 4px; margin: 0; }
