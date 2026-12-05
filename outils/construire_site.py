@@ -43,6 +43,14 @@ FICHES = [
     {"id": "organisation-justice", "titre": "L'organisation de la justice", "matiere": "institutions", "pdf": "fiches/organisation-justice.pdf"},
     {"id": "pouvoir-etat", "titre": "Le pouvoir politique et l'État", "matiere": "sciencepo", "pdf": "fiches/pouvoir-etat.pdf"},
 ]
+# Fiches préparées d'avance (PDF déjà dans fiches/) mais PAS affichées tant que la vidéo n'est pas sortie.
+# Le jour de la sortie : déplacer la ligne dans FICHES (et ajouter le cours dans COURS), puis reconstruire.
+FICHES_A_VENIR = [
+    {"id": "societe-internationale", "titre": "La société internationale et ses acteurs", "matiere": "ri", "pdf": "fiches/societe-internationale.pdf"},
+    {"id": "gouvernement-parlement", "titre": "Gouvernement et Parlement : censure, 49.3, dissolution", "matiere": "constit", "pdf": "fiches/gouvernement-parlement.pdf"},
+    {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
+    {"id": "majeurs-proteges", "titre": "Les majeurs protégés", "matiere": "civil", "pdf": "fiches/majeurs-proteges.pdf"},
+]
 FICHES_PAR_ID = {f["id"]: f for f in FICHES}
 
 ICONES = {
@@ -63,6 +71,7 @@ MATIERES = {
     "intro": ("Introduction au droit", "#CDE46B"),
     "institutions": ("Institutions juridictionnelles", "#8E9CF5"),
     "sciencepo": ("Science politique", "#C9CED6"),
+    "ri": ("Relations internationales", "#EE5FE8"),
 }
 
 # publie = date et heure de mise en ligne (heure de Paris) : sert à afficher « il y a 3 heures » ou « hier »
