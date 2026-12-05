@@ -50,6 +50,8 @@ FICHES_A_VENIR = [
     {"id": "gouvernement-parlement", "titre": "Gouvernement et Parlement : censure, 49.3, dissolution", "matiere": "constit", "pdf": "fiches/gouvernement-parlement.pdf"},
     {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
     {"id": "majeurs-proteges", "titre": "Les majeurs protégés", "matiere": "civil", "pdf": "fiches/majeurs-proteges.pdf"},
+    {"id": "proces-professions", "titre": "Les principes du procès et les professions de justice", "matiere": "institutions", "pdf": "fiches/proces-professions.pdf"},
+    {"id": "elections-partis", "titre": "Élections, partis et comportement électoral", "matiere": "sciencepo", "pdf": "fiches/elections-partis.pdf"},
 ]
 FICHES_PAR_ID = {f["id"]: f for f in FICHES}
 
