@@ -46,6 +46,7 @@ FICHES = [
 # Fiches préparées d'avance (PDF déjà dans fiches/) mais PAS affichées tant que la vidéo n'est pas sortie.
 # Le jour de la sortie : déplacer la ligne dans FICHES (et ajouter le cours dans COURS), puis reconstruire.
 FICHES_A_VENIR = [
+    {"id": "sources-du-droit", "titre": "Les sources du droit", "matiere": "intro", "pdf": "fiches/sources-du-droit.pdf"},
     {"id": "societe-internationale", "titre": "La société internationale et ses acteurs", "matiere": "ri", "pdf": "fiches/societe-internationale.pdf"},
     {"id": "gouvernement-parlement", "titre": "Gouvernement et Parlement : censure, 49.3, dissolution", "matiere": "constit", "pdf": "fiches/gouvernement-parlement.pdf"},
     {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
