@@ -1337,7 +1337,6 @@ def liens_reseaux():
   <a class="link-btn" href="cours.html">{ICONES['livre']}Tous les cours</a>
   <a class="link-btn" href="methodologie.html">{ICONES['stylo']}Méthodologie</a>
   <a class="link-btn" href="actu-{ACTUS[-1]['id']}.html">{ICONES['journal']}L'actu juridique de la semaine</a>
-  <a class="link-btn" href="contact.html">{ICONES['mail']}Contact</a>
 </div>"""
 
 
