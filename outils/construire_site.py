@@ -63,6 +63,7 @@ ICONES = {
     "stylo": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.3 2.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-12 12a1 1 0 0 1-.5.3l-5 1a1 1 0 0 1-1.2-1.2l1-5a1 1 0 0 1 .3-.5l12-12zM17 4.4 5.9 15.5l-.6 3.2 3.2-.6L19.6 7 17 4.4z"/></svg>',
     "instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>',
     "journal": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a1 1 0 0 1 1 1v3h2a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1zm1 2v12a1 1 0 0 0 1 1h10.2a3 3 0 0 1-.2-1V6H5zm13 4v8a1 1 0 0 0 2 0v-8h-2zM7 8h7v2H7V8zm0 4h7v2H7v-2zm0 4h5v2H7v-2z"/></svg>',
+    "fiche": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 2v16h11V9h-5V4H7zm8 .4V7h2.6L15 4.4zM11.5 10.5h2v4.1l1.3-1.3 1.4 1.4-3.7 3.7-3.7-3.7 1.4-1.4 1.3 1.3v-4.1z"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-7.4 5.4a1 1 0 0 1-1.2 0L4 7.4zM5.7 7l6.3 4.6L18.3 7H5.7z"/></svg>',
 }
 
@@ -1330,6 +1331,7 @@ def carte(c, nouveau=False):
 def liens_reseaux():
     return f"""<div class="links">
   <a class="link-btn primary{' avec-annonce' if ANNONCE else ''}" href="{YOUTUBE}" target="_blank" rel="noopener">{ICONES['youtube']}<span>S'abonner sur YouTube</span>{annonce()}</a>
+  <a class="link-btn" href="fiches.html">{ICONES['fiche']}Mes fiches gratuites</a>
   <a class="link-btn" href="{TIKTOK}" target="_blank" rel="noopener">{ICONES['tiktok']}Suivre sur TikTok</a>
   <a class="link-btn" href="{INSTAGRAM}" target="_blank" rel="noopener">{ICONES['instagram']}Suivre sur Instagram</a>
   <a class="link-btn" href="cours.html">{ICONES['livre']}Tous les cours</a>
