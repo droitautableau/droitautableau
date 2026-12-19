@@ -1050,16 +1050,11 @@ METHODES = [
 ]
 
 # Rythme de publication, affiché en haut de la page des cours.
-RYTHME = "Un nouveau chapitre le mercredi et le dimanche à 13 h."
+RYTHME = "Un nouveau chapitre le mardi et le vendredi à 13 h."
 
 # Annonce temporaire, en deuxième ligne du bouton YouTube de l'accueil et à la place du rythme sur la page des cours. Elle disparaît d'elle-même
 # chez le visiteur à la date « fin » (heure de Paris). None = pas d'annonce.
-ANNONCE = {
-    "etiquette": "Spécial partiels",
-    "texte": "1 vidéo par jour",
-    "texte_cours": "Une vidéo par jour à 13 h jusqu'aux partiels.",
-    "fin": "2026-12-21T00:00:00+01:00",
-}
+ANNONCE = None
 
 # L'actu juridique de la semaine : une page par semaine (la plus récente en dernier).
 # Chaque actu : matiere (clé de COULEURS_ACTU), jour (date ISO), verdict (le tampon sur la photo),
