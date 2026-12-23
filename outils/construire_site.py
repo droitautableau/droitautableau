@@ -47,6 +47,7 @@ FICHES = [
     {"id": "gouvernement-parlement", "titre": "Gouvernement et Parlement : censure, 49.3, dissolution", "matiere": "constit", "pdf": "fiches/gouvernement-parlement.pdf"},
     {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
     {"id": "majeurs-proteges", "titre": "Les majeurs protégés", "matiere": "civil", "pdf": "fiches/majeurs-proteges.pdf"},
+    {"id": "dissertation-methode", "titre": "La dissertation juridique : la méthode", "matiere": "methodo", "pdf": "fiches/dissertation-methode.pdf"},
 ]
 # Fiches préparées d'avance (PDF déjà dans fiches/) mais PAS affichées tant que la vidéo n'est pas sortie.
 # Le jour de la sortie : déplacer la ligne dans FICHES (et ajouter le cours dans COURS), puis reconstruire.
@@ -76,6 +77,7 @@ MATIERES = {
     "institutions": ("Institutions juridictionnelles", "#8E9CF5"),
     "sciencepo": ("Science politique", "#C9CED6"),
     "ri": ("Relations internationales", "#EE5FE8"),
+    "methodo": ("Méthodologie", "#E1C08C"),
 }
 
 # publie = date et heure de mise en ligne (heure de Paris) : sert à afficher « il y a 3 heures » ou « hier »
@@ -1061,6 +1063,11 @@ COURS = [
 
 METHODES = [
     {
+        "id": "dissertation-a-z", "url": "https://youtu.be/1o6xTOvbJV4", "titre": "La dissertation juridique de A à Z", "niveau": "L1", "dispo": True, "fiche": "dissertation-methode",
+        "resume": "La méthode complète, du brouillon à la dernière ligne de la copie, sur un sujet de L1 fait en entier : « Le juge et la loi ». Avec la gestion des 3 heures et les 5 erreurs qui coûtent le plus de points.",
+        "points": ["Lire le sujet, définir chaque mot et délimiter", "La problématique : la phrase évidente, puis « mais »", "Un plan en deux parties qui répond à la question", "L'introduction en sept éléments", "Chapeaux, paragraphes, transitions"],
+    },
+    {
         "id": "fiche-arret", "url": "https://www.tiktok.com/@droitautableau/video/7698756874455289120", "titre": "La fiche d'arrêt", "niveau": "L1", "dispo": True,
         "resume": "La méthode étape par étape, sur un vrai arrêt de L1 : Ass. plén., 29 juin 2001 (l'enfant à naître).",
         "points": ["Les faits, la procédure, les thèses en présence", "Le problème de droit, là où on perd le plus de points", "La solution et la façon de la rédiger"],
@@ -1855,7 +1862,10 @@ def methodologie():
     items = []
     for m in METHODES:
         pts = "".join(f"<li>{escape(p)}</li>" for p in m["points"])
-        etat = f'<a href="{m.get("url", TIKTOK)}" target="_blank" rel="noopener">Voir la vidéo sur TikTok</a>' if m["dispo"] else ""
+        reseau = "YouTube" if "youtu" in m.get("url", "") else "TikTok"
+        etat = f'<a href="{m.get("url", TIKTOK)}" target="_blank" rel="noopener">Voir la vidéo sur {reseau}</a>' if m["dispo"] else ""
+        if KIT_FORM_ID and m.get("fiche") in FICHES_PAR_ID:
+            etat += f' · <a href="fiches.html?f={m["fiche"]}">La fiche gratuite</a>'
         badge_dispo = "" if m["dispo"] else '<span class="badge soon">Bientôt</span>'
         items.append(f"""<article class="method" id="{m['id']}">
   <div class="meta"><span class="badge {m['niveau'].lower()}">{m['niveau']}</span><span class="badge methodo">Méthodologie</span>{badge_dispo}</div>
@@ -1867,7 +1877,7 @@ def methodologie():
   <div class="wrap narrow">
     <div class="section-head">
       <h1>Méthodologie</h1>
-      <p class="lead">Chaque méthode en deux minutes, sur un vrai exemple.</p>
+      <p class="lead">Chaque méthode, montrée sur un vrai exemple.</p>
     </div>
     {''.join(items)}
   </div>
