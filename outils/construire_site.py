@@ -45,8 +45,13 @@ FICHES = [
     {"id": "sources-du-droit", "titre": "Les sources du droit", "matiere": "intro", "pdf": "fiches/sources-du-droit.pdf"},
     {"id": "societe-internationale", "titre": "La société internationale et ses acteurs", "matiere": "ri", "pdf": "fiches/societe-internationale.pdf"},
     {"id": "gouvernement-parlement", "titre": "Gouvernement et Parlement : censure, 49.3, dissolution", "matiere": "constit", "pdf": "fiches/gouvernement-parlement.pdf"},
+    {"id": "conseil-constitutionnel", "titre": "Le Conseil constitutionnel et la QPC", "matiere": "constit", "pdf": "fiches/conseil-constitutionnel.pdf"},
+    {"id": "democratie-suffrage", "titre": "La démocratie et le suffrage", "matiere": "constit", "pdf": "fiches/democratie-suffrage.pdf"},
+    {"id": "regimes-etrangers", "titre": "Les régimes étrangers", "matiere": "constit", "pdf": "fiches/regimes-etrangers.pdf"},
+    {"id": "histoire-constitutionnelle", "titre": "L'histoire constitutionnelle de la France", "matiere": "constit", "pdf": "fiches/histoire-constitutionnelle.pdf"},
     {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
     {"id": "majeurs-proteges", "titre": "Les majeurs protégés", "matiere": "civil", "pdf": "fiches/majeurs-proteges.pdf"},
+    {"id": "personnes-morales", "titre": "Les personnes morales", "matiere": "civil", "pdf": "fiches/personnes-morales.pdf"},
     {"id": "loi-temps-preuve", "titre": "La loi dans le temps et la preuve", "matiere": "intro", "pdf": "fiches/loi-temps-preuve.pdf"},
     {"id": "dissertation-methode", "titre": "La dissertation juridique : la méthode", "matiere": "methodo", "pdf": "fiches/dissertation-methode.pdf"},
 ]
