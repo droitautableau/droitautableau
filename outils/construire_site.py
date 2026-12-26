@@ -50,6 +50,7 @@ FICHES = [
     {"id": "regimes-etrangers", "titre": "Les régimes étrangers", "matiere": "constit", "pdf": "fiches/regimes-etrangers.pdf"},
     {"id": "histoire-constitutionnelle", "titre": "L'histoire constitutionnelle de la France", "matiere": "constit", "pdf": "fiches/histoire-constitutionnelle.pdf"},
     {"id": "rois-merovingiens", "titre": "La royauté mérovingienne", "matiere": "histoire", "pdf": "fiches/rois-merovingiens.pdf"},
+    {"id": "carolingiens", "titre": "Les Carolingiens", "matiere": "histoire", "pdf": "fiches/carolingiens.pdf"},
     {"id": "majeurs-proteges", "titre": "Les majeurs protégés", "matiere": "civil", "pdf": "fiches/majeurs-proteges.pdf"},
     {"id": "personnes-morales", "titre": "Les personnes morales", "matiere": "civil", "pdf": "fiches/personnes-morales.pdf"},
     {"id": "loi-temps-preuve", "titre": "La loi dans le temps et la preuve", "matiere": "intro", "pdf": "fiches/loi-temps-preuve.pdf"},
